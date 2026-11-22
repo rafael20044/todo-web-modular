@@ -3,6 +3,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 import { UiButton, UiCard, UiInput } from '../../../../shared/components';
 import { IUserRegister } from '../../../../shared/model/user/IUserRegister';
+import { HttpService } from '../../../../shared/services';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, UiCard, UiInput, UiButton],
@@ -13,6 +14,7 @@ import { IUserRegister } from '../../../../shared/model/user/IUserRegister';
 })
 export class RegisterForm {
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly http = inject(HttpService);
 
   protected readonly form = this.fb.group({
     username: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
@@ -31,5 +33,7 @@ export class RegisterForm {
       email: this.form.value.email || '',
       password: this.form.value.password || '',
     } satisfies IUserRegister;
+
+    
   }
 }

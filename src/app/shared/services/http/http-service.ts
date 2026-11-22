@@ -20,7 +20,7 @@ export class HttpService {
     body?: any,
     withCredentials?: boolean,
   ): Observable<T> | null {
-    return null;
+    return this.http.post<T>(url, body, { withCredentials });
   }
 
   put<T>(

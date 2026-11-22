@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { UiButton, UiCard, UiInput } from '../../../../shared/components';
 import { IUserRegister } from '../../../../shared/model/user/IUserRegister';
 import { HttpService } from '../../../../shared/services';
+import { IResponseLogin } from '../../../../shared/model/user/IResponseLogin';
+import { environment } from '../../../../../environments/environment.development';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, UiCard, UiInput, UiButton],
@@ -15,6 +17,7 @@ import { HttpService } from '../../../../shared/services';
 export class RegisterForm {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly http = inject(HttpService);
+  private readonly route = inject(Router);
 
   protected readonly form = this.fb.group({
     username: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
@@ -29,11 +32,28 @@ export class RegisterForm {
     }
 
     const userRegister = {
-      username: this.form.value.username || '',
+      username: this.form.value.username || '',         
       email: this.form.value.email || '',
       password: this.form.value.password || '',
     } satisfies IUserRegister;
 
+    const url = `${environment.apiUrl}${environment.endpoints.users}`;
+    const response = this.http.post<IResponseLogin>(url, userRegister);
+
+    if (!response) {
+      console.error('Error al registrarse');
+      return;
+    }
+    
+    response.subscribe({
+      next: (response) => {
+        console.log(response);
+        this.route.navigate(['/home']);
+      },
+      error: (error) => {
+        console.error(error);
+      }
+    });
     
   }
 }

@@ -47,6 +47,7 @@
 ## 4. Reglas de Ahorro de Tokens y Contexto
 - **Evitar lecturas redundantes**: No leer `package.json`, `angular.json`, `tsconfig*.json`, `.prettierrc` ni `pnpm-lock.yaml` salvo solicitud explícita.
 - **Ignorar directorios generados**: Prohibido leer o buscar en `node_modules/`, `.angular/`, `dist/` o `pnpm-lock.yaml`.
-- **Reglas modulares activas**:
+- **Reglas y skills modulares activas**:
   - `.agents/rules/ui-ux-designer.md` (`always_on`): Rol UI/UX, planificación obligatoria (**Qué**, **Cómo**, **Dónde**) con freno de aprobación y proactividad.
   - `.agents/rules/angular-logic-lock.md` (`glob: **/*.ts, **/*.html`): Bloqueo de edición de archivos `.ts`, esqueleto de servicios en `src/app/shared/services/` y protección de bindings en `.html`.
+  - `.agents/skills/editorial-web-design/SKILL.md`: Skill de Diseño Web Editorial con HTML semántico y Tailwind CSS (principios anti-genérico, 60-30-10, Bento grids y accesibilidad WCAG AA).

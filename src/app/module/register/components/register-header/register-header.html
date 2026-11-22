@@ -1,16 +1,20 @@
-<div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+<header class="flex flex-col items-start text-left">
   <!-- Logo visible en móvil/tablet -->
   <div class="mb-6 lg:hidden">
     <app-ui-brand-logo size="md" theme="auto" />
   </div>
 
-  <h2
+  <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">
+    Registro de nuevo usuario
+  </span>
+
+  <h1
     id="register-heading"
-    class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
+    class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white"
   >
     {{ title() }}
-  </h2>
-  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+  </h1>
+  <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
     {{ subtitle() }}
   </p>
-</div>
+</header>

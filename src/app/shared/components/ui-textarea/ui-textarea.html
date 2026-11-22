@@ -4,16 +4,16 @@
       @if (label()) {
         <label
           [for]="id()"
-          class="block text-sm font-medium text-slate-700 dark:text-slate-200 select-none"
+          class="block text-sm font-medium text-zinc-800 dark:text-zinc-200 select-none"
         >
           {{ label() }}
           @if (required()) {
-            <span class="text-rose-500 ml-0.5" aria-hidden="true">*</span>
+            <span class="text-rose-600 dark:text-rose-400 ml-0.5" aria-hidden="true">*</span>
           }
         </label>
       }
       @if (showCount()) {
-        <span class="text-xs text-slate-400 dark:text-slate-500 tabular-nums">
+        <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
           {{ charCount() }} / {{ maxlength() }}
         </span>
       }
@@ -34,15 +34,17 @@
     "
     (input)="onInput($event)"
     (blur)="onBlur()"
-    class="w-full rounded-xl border p-3.5 bg-white dark:bg-slate-800/60 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all duration-150 focus:outline-none focus:ring-2 resize-y disabled:opacity-50 disabled:cursor-not-allowed"
-    [class.border-slate-300]="!displayError()"
-    [class.dark:border-slate-700]="!displayError()"
-    [class.focus:border-indigo-600]="!displayError()"
-    [class.focus:ring-indigo-600/20]="!displayError()"
-    [class.border-rose-500]="!!displayError()"
+    class="w-full rounded-xl border p-3.5 bg-stone-50/60 dark:bg-zinc-900/80 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-all duration-150 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 resize-y disabled:opacity-50 disabled:cursor-not-allowed"
+    [class.border-stone-300]="!displayError()"
+    [class.dark:border-zinc-800]="!displayError()"
+    [class.focus:border-zinc-900]="!displayError()"
+    [class.dark:focus:border-emerald-500]="!displayError()"
+    [class.focus:ring-zinc-900/10]="!displayError()"
+    [class.dark:focus:ring-emerald-500/20]="!displayError()"
+    [class.border-rose-600]="!!displayError()"
     [class.dark:border-rose-500]="!!displayError()"
-    [class.focus:border-rose-500]="!!displayError()"
-    [class.focus:ring-rose-500/20]="!!displayError()"
+    [class.focus:border-rose-600]="!!displayError()"
+    [class.focus:ring-rose-600/15]="!!displayError()"
   ></textarea>
 
   @if (displayError()) {
@@ -54,7 +56,7 @@
       {{ displayError() }}
     </p>
   } @else if (hint()) {
-    <p [id]="id() + '-hint'" class="text-xs text-slate-500 dark:text-slate-400">
+    <p [id]="id() + '-hint'" class="text-xs text-zinc-600 dark:text-zinc-400">
       {{ hint() }}
     </p>
   }

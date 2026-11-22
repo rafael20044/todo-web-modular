@@ -2,11 +2,11 @@
   @if (label()) {
     <label
       [for]="id()"
-      class="block text-sm font-medium text-slate-700 dark:text-slate-200 select-none"
+      class="block text-sm font-medium text-zinc-800 dark:text-zinc-200 select-none"
     >
       {{ label() }}
       @if (required()) {
-        <span class="text-rose-500 ml-0.5" aria-hidden="true">*</span>
+        <span class="text-rose-600 dark:text-rose-400 ml-0.5" aria-hidden="true">*</span>
       }
     </label>
   }
@@ -20,15 +20,17 @@
       [attr.aria-invalid]="!!displayError()"
       (change)="onChange($event)"
       (blur)="onBlur()"
-      class="w-full h-11 appearance-none rounded-xl border pl-3.5 pr-10 bg-white dark:bg-slate-800/60 text-sm text-slate-900 dark:text-slate-100 transition-all duration-150 focus:outline-none focus:ring-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-      [class.border-slate-300]="!displayError()"
-      [class.dark:border-slate-700]="!displayError()"
-      [class.focus:border-indigo-600]="!displayError()"
-      [class.focus:ring-indigo-600/20]="!displayError()"
-      [class.border-rose-500]="!!displayError()"
+      class="w-full min-h-[44px] appearance-none rounded-xl border pl-3.5 pr-10 bg-stone-50/60 dark:bg-zinc-900/80 text-sm text-zinc-900 dark:text-zinc-100 transition-all duration-150 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+      [class.border-stone-300]="!displayError()"
+      [class.dark:border-zinc-800]="!displayError()"
+      [class.focus:border-zinc-900]="!displayError()"
+      [class.dark:focus:border-emerald-500]="!displayError()"
+      [class.focus:ring-zinc-900/10]="!displayError()"
+      [class.dark:focus:ring-emerald-500/20]="!displayError()"
+      [class.border-rose-600]="!!displayError()"
       [class.dark:border-rose-500]="!!displayError()"
-      [class.focus:border-rose-500]="!!displayError()"
-      [class.focus:ring-rose-500/20]="!!displayError()"
+      [class.focus:border-rose-600]="!!displayError()"
+      [class.focus:ring-rose-600/15]="!!displayError()"
     >
       @if (placeholder()) {
         <option value="">{{ placeholder() }}</option>
@@ -39,7 +41,7 @@
     </select>
 
     <div
-      class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500"
+      class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-500 dark:text-zinc-400"
       aria-hidden="true"
     >
       <svg class="size-4" viewBox="0 0 20 20" fill="currentColor">

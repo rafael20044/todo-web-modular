@@ -7,28 +7,28 @@
   >
     <!-- Backdrop -->
     <div
-      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity"
+      class="fixed inset-0 bg-zinc-950/60 backdrop-blur-xs transition-opacity"
       (click)="closed.emit()"
       aria-hidden="true"
     ></div>
 
     <!-- Dialog Panel -->
     <div
-      class="relative z-10 w-full rounded-2xl bg-white dark:bg-slate-900 shadow-2xl ring-1 ring-slate-200 dark:ring-slate-800 overflow-hidden transition-all"
+      class="relative z-10 w-full rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200/80 dark:border-white/10 shadow-xl overflow-hidden transition-all"
       [class.max-w-sm]="size() === 'sm'"
       [class.max-w-lg]="size() === 'md'"
       [class.max-w-2xl]="size() === 'lg'"
     >
       <!-- Header -->
-      <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+      <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-stone-200/70 dark:border-white/10">
         <div>
           @if (title()) {
-            <h2 id="modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            <h2 id="modal-title" class="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
               {{ title() }}
             </h2>
           }
           @if (description()) {
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
               {{ description() }}
             </p>
           }
@@ -38,7 +38,7 @@
           type="button"
           (click)="closed.emit()"
           aria-label="Cerrar ventana"
-          class="rounded-xl p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 cursor-pointer"
+          class="inline-flex items-center justify-center size-10 rounded-xl text-zinc-500 hover:text-zinc-900 hover:bg-stone-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer"
         >
           <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path
@@ -56,7 +56,7 @@
       <!-- Footer -->
       @if (hasFooter()) {
         <div
-          class="flex items-center justify-end gap-3 px-6 py-4 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800"
+          class="flex items-center justify-end gap-3 px-6 py-4 bg-stone-50/80 dark:bg-zinc-950/50 border-t border-stone-200/70 dark:border-white/10"
         >
           <ng-content select="[slot=footer]" />
         </div>

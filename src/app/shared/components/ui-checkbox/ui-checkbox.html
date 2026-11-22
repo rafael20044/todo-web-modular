@@ -1,6 +1,6 @@
 <label
   [for]="id()"
-  class="group inline-flex items-start gap-3 select-none"
+  class="group inline-flex items-start gap-3 py-1 select-none"
   [class.cursor-pointer]="!isDisabled()"
   [class.cursor-not-allowed]="isDisabled()"
   [class.opacity-50]="isDisabled()"
@@ -12,7 +12,7 @@
       [checked]="checked()"
       [disabled]="isDisabled()"
       (change)="onToggle($event)"
-      class="peer size-4.5 appearance-none rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-indigo-600 checked:border-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all duration-150 cursor-pointer disabled:cursor-not-allowed"
+      class="peer size-4.5 appearance-none rounded-md border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 checked:bg-emerald-600 checked:border-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 transition-all duration-150 cursor-pointer disabled:cursor-not-allowed"
     />
     <svg
       class="pointer-events-none absolute size-3 text-white opacity-0 scale-75 peer-checked:opacity-100 peer-checked:scale-100 transition-all duration-150"
@@ -33,16 +33,16 @@
     <span class="flex flex-col text-sm leading-tight">
       @if (label()) {
         <span
-          class="font-medium text-slate-700 dark:text-slate-200 transition-colors"
+          class="font-medium text-zinc-800 dark:text-zinc-200 transition-colors"
           [class.line-through]="strikethroughOnCheck() && checked()"
-          [class.text-slate-400]="strikethroughOnCheck() && checked()"
-          [class.dark:text-slate-500]="strikethroughOnCheck() && checked()"
+          [class.text-zinc-400]="strikethroughOnCheck() && checked()"
+          [class.dark:text-zinc-500]="strikethroughOnCheck() && checked()"
         >
           {{ label() }}
         </span>
       }
       @if (description()) {
-        <span class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+        <span class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
           {{ description() }}
         </span>
       }

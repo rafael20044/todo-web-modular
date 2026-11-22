@@ -1,11 +1,11 @@
-<main class="min-h-dvh grid grid-cols-1 lg:grid-cols-2 bg-slate-50 dark:bg-slate-950">
-  <!-- Panel Izquierdo: Marca y Vista Previa (Visible en Desktop) -->
-  <app-login-hero class="hidden lg:block" />
+<main class="min-h-dvh grid grid-cols-1 lg:grid-cols-12 bg-stone-50 dark:bg-zinc-950">
+  <!-- Panel Izquierdo Editorial: Composición Bento (7 columnas en Desktop) -->
+  <app-login-hero class="hidden lg:block lg:col-span-7" />
 
-  <!-- Panel Derecho: Encabezado y Formulario de Inicio de Sesión -->
+  <!-- Panel Derecho: Encabezado y Formulario de Acceso (5 columnas en Desktop) -->
   <section
     aria-labelledby="login-heading"
-    class="flex flex-col items-center justify-center p-6 sm:p-10 lg:p-12"
+    class="lg:col-span-5 flex flex-col items-center justify-center px-6 py-12 sm:px-10 lg:px-14"
   >
     <div class="w-full max-w-md space-y-8">
       <app-login-header />

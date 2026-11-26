@@ -1,0 +1,1 @@
+export const ACCES_TOKEN = 'accessToken';

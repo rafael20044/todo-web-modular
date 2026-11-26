@@ -1,4 +1,3 @@
-export * from './ui-alert/ui-alert';
 export * from './ui-badge/ui-badge';
 export * from './ui-brand-logo/ui-brand-logo';
 export * from './ui-button/ui-button';

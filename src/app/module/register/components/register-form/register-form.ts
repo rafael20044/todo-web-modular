@@ -3,9 +3,10 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { UiButton, UiCard, UiInput } from '../../../../shared/components';
 import { IUserRegister } from '../../../../shared/model/user/IUserRegister';
-import { HttpService } from '../../../../shared/services';
+import { AlertService, HttpService } from '../../../../shared/services';
 import { IResponseLogin } from '../../../../shared/model/user/IResponseLogin';
 import { environment } from '../../../../../environments/environment.development';
+import { ACCES_TOKEN } from '../../../../shared/consts/const';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, UiCard, UiInput, UiButton],
@@ -18,6 +19,7 @@ export class RegisterForm {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly http = inject(HttpService);
   private readonly route = inject(Router);
+  private readonly alert = inject(AlertService);
 
   protected readonly form = this.fb.group({
     username: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
@@ -47,11 +49,12 @@ export class RegisterForm {
     
     response.subscribe({
       next: (response) => {
-        console.log(response);
-        this.route.navigate(['/home']);
+        this.alert.success('Usuario registrado correctamente');
+        this.route.navigate(['/login']);
       },
       error: (error) => {
         console.error(error);
+        this.alert.error(error.error.message);
       }
     });
     

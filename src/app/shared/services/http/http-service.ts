@@ -8,6 +8,8 @@ import { Observable } from 'rxjs';
 export class HttpService {
   private readonly http = inject(HttpClient);
 
+  constructor() {}
+
   get<T>(
     url: string,
     params?: HttpParams | Record<string, string | number | boolean>,

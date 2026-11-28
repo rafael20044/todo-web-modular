@@ -6,7 +6,6 @@ import { IUserRegister } from '../../../../shared/model/user/IUserRegister';
 import { AlertService, HttpService } from '../../../../shared/services';
 import { IResponseLogin } from '../../../../shared/model/user/IResponseLogin';
 import { environment } from '../../../../../environments/environment.development';
-import { ACCES_TOKEN } from '../../../../shared/consts/const';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, UiCard, UiInput, UiButton],

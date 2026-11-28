@@ -1,1 +1,3 @@
-export const ACCES_TOKEN = 'accessToken';
+export const Const = {
+    ACCESS_TOKEN: 'accessToken',
+}

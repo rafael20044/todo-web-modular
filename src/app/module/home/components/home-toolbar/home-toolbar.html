@@ -1,0 +1,63 @@
+<div
+  class="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl bg-white dark:bg-zinc-900/90 border border-stone-200/80 dark:border-white/10 p-3.5"
+>
+  <!-- Filtro de Estados (GET /api/tasks?status=...) -->
+  <div
+    role="tablist"
+    aria-label="Filtrar tareas por estado"
+    class="flex flex-wrap items-center gap-1.5"
+  >
+    @for (tab of statusTabs; track tab.value) {
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="selectedStatus() === tab.value"
+        (click)="statusChanged.emit(tab.value)"
+        class="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer"
+        [class.bg-zinc-900]="selectedStatus() === tab.value"
+        [class.text-white]="selectedStatus() === tab.value"
+        [class.dark:bg-zinc-100]="selectedStatus() === tab.value"
+        [class.dark:text-zinc-950]="selectedStatus() === tab.value"
+        [class.text-zinc-600]="selectedStatus() !== tab.value"
+        [class.hover:bg-stone-100]="selectedStatus() !== tab.value"
+        [class.dark:text-zinc-400]="selectedStatus() !== tab.value"
+        [class.dark:hover:bg-zinc-800]="selectedStatus() !== tab.value"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Buscador rápido y contador -->
+  <div class="flex items-center gap-3">
+    <div class="relative flex-1 sm:w-60">
+      <svg
+        class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-zinc-400"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+        />
+      </svg>
+      <input
+        type="search"
+        [value]="searchQuery()"
+        (input)="onSearchInput($event)"
+        placeholder="Buscar por título..."
+        aria-label="Buscar tarea por título"
+        class="w-full min-h-[40px] pl-9 pr-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-stone-50/70 dark:bg-zinc-950/60 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+      />
+    </div>
+
+    <span class="hidden sm:inline-block font-mono text-xs text-zinc-500 dark:text-zinc-400 tabular-nums shrink-0">
+      {{ filteredCount() }} resultados
+    </span>
+  </div>
+</div>

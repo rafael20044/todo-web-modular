@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { UiButton, UiCard, UiInput } from '../../../../shared/components';
 import { IUserLogin } from '../../../../shared/model/user/IUserLogin';
 import { AlertService, HttpService, LocalStorageService } from '../../../../shared/services';
@@ -20,6 +20,7 @@ export class LoginForm {
   private readonly http = inject(HttpService);
   private readonly alert = inject(AlertService);
   private readonly storage = inject(LocalStorageService);
+  private readonly router = inject(Router);
 
   protected readonly form = this.fb.group({
     email: ['', [Validators.required, Validators.email, Validators.maxLength(255)]],
@@ -48,7 +49,7 @@ export class LoginForm {
     response.subscribe({
       next: (response) => {
         this.storage.setItem(Const.ACCESS_TOKEN, response.accessToken);
-        this.alert.success('Login exitoso');
+        this.router.navigate(['/home']);
       },
       error: (error) => {
         this.alert.error(error.error.message);

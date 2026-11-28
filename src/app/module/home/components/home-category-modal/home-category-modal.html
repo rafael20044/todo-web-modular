@@ -1,0 +1,37 @@
+<app-ui-modal
+  [open]="open()"
+  [title]="editingCategory() ? 'Editar categoría' : 'Nueva categoría'"
+  description="Define un nombre único (2 a 50 caracteres) y un color hexadecimal (#RRGGBB)."
+  size="sm"
+  (closed)="closed.emit()"
+>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5" novalidate>
+    <!-- Nombre de Categoría (2 a 50 caracteres según MyConst.MIN_CATEGORY_NAME_LENGTH / MAX_CATEGORY_NAME_LENGTH) -->
+    <app-ui-input
+      id="category-name"
+      formControlName="name"
+      type="text"
+      label="Nombre de la categoría"
+      placeholder="Ej. Trabajo, Personal, Estudio"
+      [required]="true"
+      [minlength]="2"
+      [maxlength]="50"
+    />
+
+    <!-- Selector de Color Hexadecimal (#RRGGBB, por defecto #3B82F6) -->
+    <app-ui-color-picker
+      id="category-color"
+      formControlName="color"
+      label="Color identificador"
+    />
+  </form>
+
+  <div slot="footer" class="flex items-center justify-end gap-3">
+    <app-ui-button type="button" variant="outline" size="md" (clicked)="closed.emit()">
+      Cancelar
+    </app-ui-button>
+    <app-ui-button type="button" variant="primary" size="md" (clicked)="onSubmit()">
+      {{ editingCategory() ? 'Actualizar' : 'Crear categoría' }}
+    </app-ui-button>
+  </div>
+</app-ui-modal>

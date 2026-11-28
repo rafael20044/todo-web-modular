@@ -1,0 +1,128 @@
+<section aria-labelledby="home-heading" class="space-y-6">
+  <!-- Encabezado Editorial de Bienvenida -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2.5 mb-2">
+        <app-ui-badge variant="emerald" [dot]="true">Panel de ejecución</app-ui-badge>
+        <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          WORKSPACE PERSONAL
+        </span>
+      </div>
+      <h1
+        id="home-heading"
+        class="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white text-balance"
+      >
+        Hola, {{ userName() }}
+      </h1>
+      <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400 max-w-xl">
+        Supervisa el estado de tus entregas, organiza por categorías y completa tus subtareas del día.
+      </p>
+    </div>
+
+    <div class="shrink-0">
+      <app-ui-button
+        type="button"
+        variant="primary"
+        size="md"
+        (clicked)="createTaskClicked.emit()"
+      >
+        <svg
+          slot="icon-left"
+          class="size-4"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"
+          />
+        </svg>
+        Nueva tarea
+      </app-ui-button>
+    </div>
+  </div>
+
+  <!-- Bento Grid Asimétrico de Métricas (12 columnas) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+    <!-- Celda Destacada (5 cols): Progreso General -->
+    <article
+      class="sm:col-span-2 lg:col-span-5 rounded-2xl bg-zinc-900 dark:bg-zinc-900 text-white p-6 border border-zinc-800 dark:border-white/10 flex flex-col justify-between gap-4"
+    >
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">
+          Progreso de cumplimiento
+        </span>
+        <span class="font-mono text-xs text-emerald-400 tabular-nums">
+          {{ completedCount() }} de {{ totalTasks() }} tareas
+        </span>
+      </div>
+
+      <div class="flex items-baseline justify-between gap-4 tabular-nums">
+        <span class="text-4xl font-bold tracking-tight">{{ completionRate() }}%</span>
+        <span class="text-xs text-zinc-400">Tasa de finalización</span>
+      </div>
+
+      <div class="h-2 w-full rounded-full bg-zinc-800 overflow-hidden" aria-hidden="true">
+        <div
+          class="h-full rounded-full bg-emerald-500 transition-all duration-300"
+          [style.width.%]="completionRate()"
+        ></div>
+      </div>
+    </article>
+
+    <!-- Celda Pendientes (PENDING - 2 cols) -->
+    <article
+      class="lg:col-span-2 rounded-2xl bg-white dark:bg-zinc-900/90 p-5 border border-stone-200/80 dark:border-white/10 flex flex-col justify-between"
+    >
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          PENDING
+        </span>
+        <span class="size-2 rounded-full bg-stone-400 dark:bg-zinc-500" aria-hidden="true"></span>
+      </div>
+      <div class="mt-3 tabular-nums">
+        <p class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          {{ pendingCount() }}
+        </p>
+        <p class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">Por iniciar</p>
+      </div>
+    </article>
+
+    <!-- Celda En Curso (IN_PROGRESS - 3 cols) -->
+    <article
+      class="lg:col-span-3 rounded-2xl bg-white dark:bg-zinc-900/90 p-5 border border-stone-200/80 dark:border-white/10 flex flex-col justify-between"
+    >
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          IN_PROGRESS
+        </span>
+        <span class="size-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+      </div>
+      <div class="mt-3 tabular-nums">
+        <p class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          {{ inProgressCount() }}
+        </p>
+        <p class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">En ejecución activa</p>
+      </div>
+    </article>
+
+    <!-- Celda Completadas (COMPLETED - 2 cols) -->
+    <article
+      class="lg:col-span-2 rounded-2xl bg-white dark:bg-zinc-900/90 p-5 border border-stone-200/80 dark:border-white/10 flex flex-col justify-between"
+    >
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          COMPLETED
+        </span>
+        <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+      </div>
+      <div class="mt-3 tabular-nums">
+        <p class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          {{ completedCount() }}
+        </p>
+        <p class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">Finalizadas</p>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,82 @@
+<div class="min-h-dvh flex flex-col bg-stone-50 dark:bg-zinc-950">
+  <!-- Barra de Navegación Superior Compartida -->
+  <app-ui-navbar
+    appName="TodoWeb"
+    [userName]="userName()"
+    [userEmail]="userEmail()"
+  />
+
+  <!-- Contenido Principal del Usuario -->
+  <main class="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+    <!-- Bento Grid Editorial de Resumen -->
+    <app-home-summary
+      [userName]="userName()"
+      [totalTasks]="tasks().length"
+      [pendingCount]="pendingCount()"
+      [inProgressCount]="inProgressCount()"
+      [completedCount]="completedCount()"
+      (createTaskClicked)="openCreateTaskModal()"
+    />
+
+    <!-- Área de Trabajo: Sidebar de Categorías (3 cols) + Tareas y Subtareas (9 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Panel Lateral de Categorías (/api/categories) -->
+      <div class="lg:col-span-3">
+        <app-home-sidebar
+          [categories]="categories()"
+          [selectedCategoryId]="selectedCategoryId()"
+          [totalTasksCount]="tasks().length"
+          (categorySelected)="selectedCategoryId.set($event)"
+          (createCategoryClicked)="openCreateCategoryModal()"
+          (editCategoryClicked)="openEditCategoryModal($event)"
+          (deleteCategoryClicked)="onDeleteCategory($event)"
+        />
+      </div>
+
+      <!-- Barra de Herramientas + Lista de Tareas y Subtareas (/api/tasks & /api/subtasks) -->
+      <div class="lg:col-span-9 space-y-4">
+        <app-home-toolbar
+          [selectedStatus]="selectedStatus()"
+          [searchQuery]="searchQuery()"
+          [filteredCount]="filteredTasks().length"
+          (statusChanged)="selectedStatus.set($event)"
+          (searchChanged)="searchQuery.set($event)"
+        />
+
+        <app-home-task-list
+          [tasks]="filteredTasks()"
+          [categories]="categories()"
+          [pageNumber]="0"
+          [totalPages]="1"
+          [totalElements]="filteredTasks().length"
+          [first]="true"
+          [last]="true"
+          (createTaskClicked)="openCreateTaskModal()"
+          (editTaskClicked)="openEditTaskModal($event)"
+          (deleteTaskClicked)="onDeleteTask($event)"
+          (toggleTaskCompleted)="onToggleTaskCompleted($event)"
+          (addSubtaskSubmitted)="onAddSubtask($event)"
+          (toggleSubtaskCompleted)="onToggleSubtaskCompleted($event)"
+          (deleteSubtaskClicked)="onDeleteSubtask($event)"
+        />
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de Crear / Editar Tarea -->
+  <app-home-task-modal
+    [open]="isTaskModalOpen()"
+    [editingTask]="editingTask()"
+    [categories]="categories()"
+    (closed)="closeTaskModal()"
+    (saved)="onSaveTask($event)"
+  />
+
+  <!-- Modal de Crear / Editar Categoría -->
+  <app-home-category-modal
+    [open]="isCategoryModalOpen()"
+    [editingCategory]="editingCategory()"
+    (closed)="closeCategoryModal()"
+    (saved)="onSaveCategory($event)"
+  />
+</div>

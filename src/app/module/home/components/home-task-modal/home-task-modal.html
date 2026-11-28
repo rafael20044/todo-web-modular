@@ -1,0 +1,79 @@
+<app-ui-modal
+  [open]="open()"
+  [title]="editingTask() ? 'Editar tarea' : 'Nueva tarea'"
+  description="Completa los detalles de la tarea respetando las reglas del dominio."
+  size="md"
+  (closed)="closed.emit()"
+>
+  <form id="task-modal-form" [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4" novalidate>
+    <!-- Título (2 a 150 caracteres según MyConst.MIN_TASK_TITLE_LENGTH / MAX_TASK_TITLE_LENGTH) -->
+    <app-ui-input
+      id="task-title"
+      formControlName="title"
+      type="text"
+      label="Título de la tarea"
+      placeholder="Ej. Preparar presentación trimestral"
+      [required]="true"
+      [minlength]="2"
+      [maxlength]="150"
+    />
+
+    <!-- Descripción (máx. 2000 caracteres según MyConst.MAX_TASK_DESCRIPTION_LENGTH) -->
+    <app-ui-textarea
+      id="task-description"
+      formControlName="description"
+      label="Descripción (opcional)"
+      placeholder="Agrega contexto, criterios de aceptación o notas relevantes..."
+      [rows]="3"
+      [maxlength]="2000"
+    />
+
+    <!-- Categoría y Prioridad -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <app-ui-select
+        id="task-category"
+        formControlName="categoryId"
+        label="Categoría"
+        placeholder="Sin categoría"
+        [options]="categoryOptions()"
+      />
+
+      <app-ui-select
+        id="task-priority"
+        formControlName="priority"
+        label="Prioridad"
+        placeholder=""
+        [required]="true"
+        [options]="priorityOptions"
+      />
+    </div>
+
+    <!-- Estado y Fecha Límite -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <app-ui-select
+        id="task-status"
+        formControlName="status"
+        label="Estado"
+        placeholder=""
+        [required]="true"
+        [options]="statusOptions"
+      />
+
+      <app-ui-input
+        id="task-due-date"
+        formControlName="dueDate"
+        type="datetime-local"
+        label="Fecha límite (opcional)"
+      />
+    </div>
+  </form>
+
+  <div slot="footer" class="flex items-center justify-end gap-3">
+    <app-ui-button type="button" variant="outline" size="md" (clicked)="closed.emit()">
+      Cancelar
+    </app-ui-button>
+    <app-ui-button type="button" variant="primary" size="md" (clicked)="onSubmit()">
+      {{ editingTask() ? 'Guardar cambios' : 'Crear tarea' }}
+    </app-ui-button>
+  </div>
+</app-ui-modal>

@@ -14,7 +14,7 @@ export class HttpService {
     url: string,
     params?: HttpParams | Record<string, string | number | boolean>,
   ): Observable<T> | null {
-    return null;
+    return this.http.get<T>(url, { params });
   }
 
   post<T>(

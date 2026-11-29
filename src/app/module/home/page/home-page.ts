@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { UiNavbar } from '../../../shared/components';
 import { ICategory, ICreateCategory } from '../../../shared/model/category/ICategory';
 import { ISubtask } from '../../../shared/model/subtask/ISubtask';
@@ -11,6 +11,10 @@ import {
   HomeTaskModal,
   HomeToolbar,
 } from '../components';
+import { HttpService, LocalStorageService } from '../../../shared/services';
+import { IUser } from '../../../shared/model/user/IUser';
+import { environment } from '../../../../environments/environment.development';
+import { Const } from '../../../shared/consts/const';
 
 @Component({
   imports: [
@@ -27,7 +31,15 @@ import {
   styleUrl: './home-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePage {
+export class HomePage implements OnInit {
+
+  private readonly http = inject(HttpService);
+  private readonly storage = inject(LocalStorageService);
+  private readonly url = `${environment.apiUrl}`;
+
+  ngOnInit(): void {
+    this.loadData();
+  }
   protected readonly userName = signal<string>('Rafael Perez');
   protected readonly userEmail = signal<string>('rafael@example.com');
 
@@ -302,4 +314,35 @@ export class HomePage {
       this.selectedCategoryId.set(null);
     }
   }
+
+  private loadData(){
+    this.loadUser();
+  }
+
+  private loadUser(){
+    const id = this.storage.getItem(Const.USER_ID);
+
+    if (!id) {
+      console.error('Error al obtener el id');
+      return;
+    }
+
+    const url = `${this.url}${environment.endpoints.users}/${id}`;
+    const response = this.http.get<IUser>(url);
+
+    if (!response) {
+      console.error('Error al obtener el usuario');
+       return;
+    }
+
+    response.subscribe({
+      next: (data) => {
+        console.log(data);
+      },
+      error: (error) => {
+        console.error('Error al obtener el usuario');
+      }
+    });
+  }
+
 }

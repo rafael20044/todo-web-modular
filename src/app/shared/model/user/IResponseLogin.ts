@@ -1,3 +1,4 @@
 export interface IResponseLogin {
-  accessToken: string
+  accessToken: string,
+  id: string
 }

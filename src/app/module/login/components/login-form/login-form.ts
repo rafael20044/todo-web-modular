@@ -49,6 +49,7 @@ export class LoginForm {
     response.subscribe({
       next: (response) => {
         this.storage.setItem(Const.ACCESS_TOKEN, response.accessToken);
+        this.storage.setItem(Const.USER_ID, response.id);
         this.router.navigate(['/home']);
       },
       error: (error) => {

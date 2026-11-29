@@ -11,10 +11,11 @@ import {
   HomeTaskModal,
   HomeToolbar,
 } from '../components';
-import { HttpService, LocalStorageService } from '../../../shared/services';
+import { AlertService, HttpService, LocalStorageService } from '../../../shared/services';
 import { IUser } from '../../../shared/model/user/IUser';
 import { environment } from '../../../../environments/environment.development';
 import { Const } from '../../../shared/consts/const';
+import { ICategoryPage } from '../../../shared/model/category/ICategoryPage';
 
 @Component({
   imports: [
@@ -35,34 +36,16 @@ export class HomePage implements OnInit {
 
   private readonly http = inject(HttpService);
   private readonly storage = inject(LocalStorageService);
+  private readonly alert = inject(AlertService);
   private readonly url = `${environment.apiUrl}`;
+  protected readonly userName = signal<string>('No user');
+  protected readonly userEmail = signal<string>('email@example.com');
+  protected readonly categories = signal<readonly ICategory[]>([]);
 
   ngOnInit(): void {
     this.loadData();
   }
-  protected readonly userName = signal<string>('Rafael Perez');
-  protected readonly userEmail = signal<string>('rafael@example.com');
 
-  protected readonly categories = signal<readonly ICategory[]>([
-    {
-      id: 1,
-      userId: '550e8400-e29b-41d4-a716-446655440000',
-      name: 'Trabajo',
-      color: '#3B82F6',
-    },
-    {
-      id: 2,
-      userId: '550e8400-e29b-41d4-a716-446655440000',
-      name: 'Personal',
-      color: '#10B981',
-    },
-    {
-      id: 3,
-      userId: '550e8400-e29b-41d4-a716-446655440000',
-      name: 'Arquitectura',
-      color: '#F59E0B',
-    },
-  ]);
 
   protected readonly tasks = signal<readonly ITask[]>([
     {
@@ -317,6 +300,7 @@ export class HomePage implements OnInit {
 
   private loadData(){
     this.loadUser();
+    this.loadCategories();
   }
 
   private loadUser(){
@@ -337,12 +321,47 @@ export class HomePage implements OnInit {
 
     response.subscribe({
       next: (data) => {
-        console.log(data);
+        this.userName.set(data.username);
+        this.userEmail.set(data.email);
       },
       error: (error) => {
         console.error('Error al obtener el usuario');
+        this.showAlertError(error.error.message);
       }
     });
+  }
+
+  private loadCategories(){
+    const id = this.storage.getItem(Const.USER_ID);
+
+    if (!id) {
+      console.error('Error al obtener el id');
+      return;
+    }
+
+    const url = `${this.url}${environment.endpoints.categories}?&userId=${id}&page=0&size=10`;
+    const response = this.http.get<ICategoryPage>(url);
+
+    if (!response) {
+      console.error('Error al obtener las categorías');
+       return;
+    }
+
+    response.subscribe({
+      next: (data) => {
+        this.categories.set(data.content);
+      },
+      error: (error) => {
+        console.error('Error al obtener las categorías');
+        this.showAlertError(error.error.message);
+      }
+    });
+  }
+
+
+
+  private showAlertError(message: string){
+    this.alert.error(message);
   }
 
 }

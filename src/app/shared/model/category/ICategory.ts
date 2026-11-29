@@ -1,9 +1,9 @@
 export interface ICategory {
-  readonly id: number;
-  readonly userId: string;
-  readonly name: string;
-  readonly color: string;
-  readonly createdAt?: string;
+  id: number
+  userId: string
+  name: string
+  color: string
+  createdAt?: string
 }
 
 export interface ICreateCategory {
@@ -11,3 +11,4 @@ export interface ICreateCategory {
   readonly name: string;
   readonly color: string;
 }
+

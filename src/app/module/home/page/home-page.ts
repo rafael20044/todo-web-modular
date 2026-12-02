@@ -16,6 +16,7 @@ import { IUser } from '../../../shared/model/user/IUser';
 import { environment } from '../../../../environments/environment.development';
 import { Const } from '../../../shared/consts/const';
 import { ICategoryPage } from '../../../shared/model/category/ICategoryPage';
+import { ITaskPage } from '../../../shared/model/task/ITaskPage';
 
 @Component({
   imports: [
@@ -41,65 +42,13 @@ export class HomePage implements OnInit {
   protected readonly userName = signal<string>('No user');
   protected readonly userEmail = signal<string>('email@example.com');
   protected readonly categories = signal<readonly ICategory[]>([]);
+  protected readonly tasks = signal<readonly ITask[]>([]);
 
   ngOnInit(): void {
     this.loadData();
   }
 
 
-  protected readonly tasks = signal<readonly ITask[]>([
-    {
-      id: 10,
-      userId: '550e8400-e29b-41d4-a716-446655440000',
-      categoryId: 1,
-      title: 'Preparar presentación trimestral',
-      description: 'Incluir métricas de rendimiento del Q4 y proyecciones del equipo.',
-      status: 'IN_PROGRESS',
-      priority: 'HIGH',
-      dueDate: '2026-11-30 18:00',
-      completedAt: null,
-      subtasks: [
-        {
-          id: 100,
-          taskId: 10,
-          title: 'Exportar gráficos de ventas validados',
-          isCompleted: true,
-          position: 1,
-        },
-        {
-          id: 101,
-          taskId: 10,
-          title: 'Consolidar conclusiones ejecutivas',
-          isCompleted: false,
-          position: 2,
-        },
-      ],
-    },
-    {
-      id: 11,
-      userId: '550e8400-e29b-41d4-a716-446655440000',
-      categoryId: 3,
-      title: 'Conectar servicios Angular con endpoints Spring Boot',
-      description: 'Implementar llamadas HttpClient con rotación de cookies HttpOnly.',
-      status: 'PENDING',
-      priority: 'URGENT',
-      dueDate: '2026-11-29 12:00',
-      completedAt: null,
-      subtasks: [],
-    },
-    {
-      id: 12,
-      userId: '550e8400-e29b-41d4-a716-446655440000',
-      categoryId: 2,
-      title: 'Definir sistema de diseño editorial con Tailwind v4',
-      description: 'Aplicar paleta 60-30-10 y componentes standalone con Signals.',
-      status: 'COMPLETED',
-      priority: 'MEDIUM',
-      dueDate: '2026-11-25 16:00',
-      completedAt: '2026-11-25T15:30:00',
-      subtasks: [],
-    },
-  ]);
 
   protected readonly selectedCategoryId = signal<number | null>(null);
   protected readonly selectedStatus = signal<TaskStatus | 'ALL'>('ALL');
@@ -301,6 +250,7 @@ export class HomePage implements OnInit {
   private loadData(){
     this.loadUser();
     this.loadCategories();
+    this.loadTasks();
   }
 
   private loadUser(){
@@ -358,7 +308,32 @@ export class HomePage implements OnInit {
     });
   }
 
+  private loadTasks(){
+    const id = this.storage.getItem(Const.USER_ID);
 
+    if (!id) {
+      console.error('Error al obtener el id');
+      return;
+    }
+
+    const url = `${this.url}${environment.endpoints.tasks}?&userId=${id}&page=0&size=10`;
+    const response = this.http.get<ITaskPage>(url);
+
+    if (!response) {
+      console.error('Error al obtener las tareas');
+       return;
+    }
+
+    response.subscribe({
+      next: (data) => {
+        this.tasks.set(data.content);
+      },
+      error: (error) => {
+        console.error('Error al obtener las tareas');
+        this.showAlertError(error.error.message);
+      }
+    });
+  }
 
   private showAlertError(message: string){
     this.alert.error(message);

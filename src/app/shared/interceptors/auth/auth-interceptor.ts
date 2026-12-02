@@ -11,6 +11,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
+  if (req.url.includes('/users') && req.method == 'POST') {
+    return next(req);
+  }
+
   const authReq = req.clone({
     setHeaders: {
       Authorization: `Bearer ${token}`,
